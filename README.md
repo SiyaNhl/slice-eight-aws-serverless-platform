@@ -6,7 +6,16 @@ A five-student Group 08 Cloud Computing Practice project at Asia University, Tai
 
 ![Architecture](frontend/architecture.svg)
 
-## Try the demo
+## 🎥 Project Demonstration
+
+Watch the full technical walkthrough of Slice Eight, including live AWS transactions, pizza customization, backend integration, kitchen management and real-time order tracking.
+
+[![Slice Eight Project Demonstration](https://img.youtube.com/vi/G3ihf8RRj78/0.jpg)](https://youtu.be/G3ihf8RRj78)
+
+▶️ [Watch the full demonstration on YouTube](https://youtu.be/G3ihf8RRj78)
+
+🌐 [Try the interactive website](https://siyanhl.github.io/slice-eight-aws-serverless-platform/)
+
 
 No AWS account, credentials or payment details needed. From the repository root:
 
@@ -66,3 +75,4 @@ Team thumbnail assets shrank from 350.5 KiB to 15.5 KiB (95.6%). The original V1
 This is an academic prototype, not a production restaurant. CloudFront creation and Cognito creation were denied in the course lab. WAF and HTTPS frontend hosting were not implemented in that environment. CORS is not authentication. Staged recovery was demonstrated after a lab reset, including database import, IAM restoration, Lambda, API and website reconnection; this public edition has not been redeployed. The demo has no server-side validation when run locally; cloud mode retains the Python validation. See [publication notes](docs/publication.md).
 
 Group 08, Asia University — collaborative student project. Individual contributions and permission to publish must be agreed by the team. No open-source license is granted by this package; confirm rights before making the repository public.
+
