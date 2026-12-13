@@ -1,0 +1,22 @@
+# Deployment guide
+
+## Portfolio / GitHub Pages
+
+Run `python -m http.server 8000 --directory frontend` locally first. GitHub Pages cannot run Lambda or DynamoDB. The static Pages workflow publishes only `frontend/`. After group consent, make the repository public (or use a plan supporting private Pages), then choose Settings → Pages → Build and deployment → Source: GitHub Actions. Run the **Deploy portfolio demo** workflow manually from Actions. Default mode is local simulation. Pages hosting and workflow availability depend on account settings. Do not enable cloud mode until its API is deliberately secured and tested.
+
+## AWS classroom deployment (manual)
+
+Use your own authorized AWS account, configure MFA, billing alerts and a region. Budget alerts do not cap charges. Do not use root credentials or embed credentials in source. The following is a reconstruction guide, not a tested automated deployment.
+
+1. Create the DynamoDB tables using the supplied `infrastructure/SliceEightMenu.json` and `SliceEightOrders.json` with `aws dynamodb create-table --cli-input-json file://infrastructure/SliceEightMenu.json` (repeat for Orders). Both use on-demand billing and string partition keys. Wait until ACTIVE.
+2. Install boto3 in a local virtual environment if needed (`python -m pip install boto3`); with an authorized CLI profile in the target region, run `python data/seed-menu.py` from the repository root. The seed uses conditional writes; it is intended for empty tables.
+3. Create a Lambda execution role trusting `lambda.amazonaws.com`. Attach `AWSLambdaBasicExecutionRole` for logs; replace REGION and ACCOUNT_ID in `infrastructure/iam-policy.example.json` and attach the resulting scoped DynamoDB policy. No kitchen update permission is needed by Lambda. Keep administrative updates separate.
+4. Create a Python 3.12 Lambda function; upload `backend/lambda_function.py` at the root of a ZIP, handler `lambda_function.lambda_handler`. Original memory 128 MB, timeout 3 seconds, ARM64. Configure environment variables `MENU_TABLE`, `ORDERS_TABLE`, `ALLOWED_ORIGIN` (exact frontend origin, no trailing slash). Review timeout under test. AWS Lambda supplies boto3 in its managed runtime.
+5. In API Gateway create a REST API, not an HTTP API. Add GET `/`, GET `/health`, GET `/menu`, POST `/orders`, GET `/orders/{id}` with Lambda proxy integrations to the function. Grant invocation permissions scoped to the API/methods. Create OPTIONS preflight responses for relevant routes allowing the exact frontend origin, Content-Type and GET/POST/OPTIONS. Configure CORS for gateway errors as appropriate. The supplied OpenAPI contract documents the API; it does not provision integrations automatically. Deploy to `prod`, stage throttling 5 requests/s, burst 10 (not a cost cap).
+6. Deploy only `frontend/` to your authorized static hosting environment. Prefer HTTPS with a private S3 REST origin and CloudFront OAC where permitted; the original S3 website endpoint used HTTP. Set the default root object/index document to index.html. Set `frontend/config.js` apiBase to your new HTTPS REST stage URL without a trailing slash. Do not upload private source archives or AWS credentials. Set appropriate Content-Type and cache-control metadata (images 86400 seconds; HTML/config short-lived or revalidated).
+7. Test health, menu, valid order (201), identical replay (200), conflicting replay (409), invalid selection (400), missing order (404), and all status transitions. Use synthetic details only. In DynamoDB console update a demo order's status to `BAKING`, `QUALITY_CHECK`, `READY`; observe the receipt. Do not expose order IDs publicly.
+8. Configure CloudWatch log retention (original 30 days), inspect REPORT lines, monitor errors and cost. Before exposing any public live backend, add appropriate abuse controls and authorization, review privacy and security. The original API was unauthenticated; tracking IDs act as bearer identifiers. Do not treat CORS or throttling as sufficient security.
+
+## Recovery
+
+Private backup archives are not part of this repository. Recreate infrastructure, seed the menu, configure new endpoint/origin, deploy and test. Restore historical orders only from a protected backup when authorized and necessary. Staged restoration was demonstrated in the original lab on December 13, 2026. The sanitized public edition has not been redeployed. See recovery-notes.md. Delete unneeded resources when finished.

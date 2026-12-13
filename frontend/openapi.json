@@ -1,0 +1,201 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Slice Eight ordering API",
+    "version": "1.2.0",
+    "description": "Classroom prototype. Browser checkout and public tracking verified; automatic browser polling verified."
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Lambda health check",
+        "responses": {
+          "200": {
+            "description": "Backend online"
+          }
+        }
+      }
+    },
+    "/menu": {
+      "get": {
+        "summary": "Return authoritative menu and prices",
+        "responses": {
+          "200": {
+            "description": "Menu returned"
+          }
+        }
+      }
+    },
+    "/orders": {
+      "post": {
+        "summary": "Validate selection and create an order using server-side prices",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "items",
+                  "checkoutId"
+                ],
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "size",
+                        "crust",
+                        "qty"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "size": {
+                          "type": "string",
+                          "enum": [
+                            "small",
+                            "medium",
+                            "large"
+                          ]
+                        },
+                        "crust": {
+                          "type": "string",
+                          "enum": [
+                            "classic",
+                            "thin",
+                            "cheese-stuffed"
+                          ]
+                        },
+                        "extras": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "qty": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 20
+                        }
+                      }
+                    },
+                    "maxItems": 20
+                  },
+                  "checkoutId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Reuse identical UUID v4 and payload for retries"
+                  },
+                  "promoCode": {
+                    "type": "string",
+                    "enum": [
+                      "",
+                      "SLICE8",
+                      "XMAS"
+                    ]
+                  },
+                  "pickup": {
+                    "type": "string",
+                    "enum": [
+                      "0",
+                      "1",
+                      "2",
+                      "3"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Order created; return order ID and authoritative total"
+          },
+          "400": {
+            "description": "Invalid order"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "500": {
+            "description": "Storage failure"
+          },
+          "200": {
+            "description": "Existing order returned"
+          },
+          "409": {
+            "description": "Checkout ID reused for different request"
+          }
+        }
+      }
+    },
+    "/orders/{id}": {
+      "get": {
+        "summary": "Retrieve limited preparation status using private order identifier",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^S8-[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current order status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "orderId": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "RECEIVED",
+                        "BAKING",
+                        "QUALITY_CHECK",
+                        "READY"
+                      ]
+                    },
+                    "requestId": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Order not found"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "500": {
+            "description": "Backend unavailable"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.example.com/prod"
+    }
+  ]
+}

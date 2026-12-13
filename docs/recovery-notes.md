@@ -1,0 +1,5 @@
+# Recovery case study
+
+On December 13, 2026, the classroom lab reset removed the project tables, Lambda and REST API. A staged CLI recovery recreated tables, restored eight menu records and ten historical synthetic orders, repaired IAM, uploaded Lambda, imported the REST API and updated the storefront to the new endpoint. A new NT$1,480 demo order was stored and tracked to READY. The original lab exercise resources were preserved.
+
+The private restoration archive is intentionally excluded. Its original script depended on account-specific exports, an existing execution role and a configured public S3 bucket. The initial logging policy ARN required correction to `arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole`. For a new environment follow the deployment guide, use synthetic menu data, and verify all resources and permissions. Never restore historical orders into a public demo. Lab persistence remains unresolved. CloudWatch retention after recovery was not independently confirmed.

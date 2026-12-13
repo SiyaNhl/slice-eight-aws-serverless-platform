@@ -1,0 +1,234 @@
+[
+  {
+    "available": {
+      "BOOL": true
+    },
+    "diet": {
+      "S": "meat"
+    },
+    "category": {
+      "S": "Meat"
+    },
+    "pizzaId": {
+      "S": "pepperoni"
+    },
+    "tag": {
+      "S": "Crowd favorite"
+    },
+    "price": {
+      "N": "260"
+    },
+    "description": {
+      "S": "Crispy pepperoni & melted mozzarella"
+    },
+    "spicy": {
+      "BOOL": false
+    },
+    "name": {
+      "S": "Pepperoni"
+    }
+  },
+  {
+    "available": {
+      "BOOL": true
+    },
+    "diet": {
+      "S": "veg"
+    },
+    "category": {
+      "S": "Vegetarian"
+    },
+    "pizzaId": {
+      "S": "quattro"
+    },
+    "tag": {
+      "S": "Extra cheesy"
+    },
+    "price": {
+      "N": "300"
+    },
+    "description": {
+      "S": "Mozzarella, cheddar, gorgonzola & parmesan"
+    },
+    "spicy": {
+      "BOOL": false
+    },
+    "name": {
+      "S": "Four Cheese"
+    }
+  },
+  {
+    "available": {
+      "BOOL": true
+    },
+    "diet": {
+      "S": "veg"
+    },
+    "category": {
+      "S": "Vegetarian"
+    },
+    "pizzaId": {
+      "S": "funghi"
+    },
+    "tag": {
+      "S": "Earthy & rich"
+    },
+    "price": {
+      "N": "260"
+    },
+    "description": {
+      "S": "Mushrooms, thyme & mozzarella"
+    },
+    "spicy": {
+      "BOOL": false
+    },
+    "name": {
+      "S": "Funghi"
+    }
+  },
+  {
+    "available": {
+      "BOOL": true
+    },
+    "diet": {
+      "S": "veg"
+    },
+    "category": {
+      "S": "Vegetarian"
+    },
+    "pizzaId": {
+      "S": "garden"
+    },
+    "tag": {
+      "S": "Fresh & colorful"
+    },
+    "price": {
+      "N": "240"
+    },
+    "description": {
+      "S": "Mushrooms, peppers, olives & greens"
+    },
+    "spicy": {
+      "BOOL": false
+    },
+    "name": {
+      "S": "Garden Veggie"
+    }
+  },
+  {
+    "available": {
+      "BOOL": true
+    },
+    "diet": {
+      "S": "meat"
+    },
+    "category": {
+      "S": "Meat"
+    },
+    "pizzaId": {
+      "S": "diavola"
+    },
+    "tag": {
+      "S": "Brings the heat"
+    },
+    "price": {
+      "N": "310"
+    },
+    "description": {
+      "S": "Spicy salami, chili & mozzarella"
+    },
+    "spicy": {
+      "BOOL": true
+    },
+    "name": {
+      "S": "Diavola"
+    }
+  },
+  {
+    "category": {
+      "S": "Vegetarian"
+    },
+    "pizzaId": {
+      "S": "margherita"
+    },
+    "available": {
+      "BOOL": true
+    },
+    "price": {
+      "N": "220"
+    },
+    "description": {
+      "S": "Tomato, mozzarella & fresh basil"
+    },
+    "name": {
+      "S": "Margherita"
+    },
+    "diet": {
+      "S": "veg"
+    },
+    "tag": {
+      "S": "The classic"
+    },
+    "spicy": {
+      "BOOL": false
+    }
+  },
+  {
+    "available": {
+      "BOOL": true
+    },
+    "diet": {
+      "S": "meat"
+    },
+    "category": {
+      "S": "Meat"
+    },
+    "pizzaId": {
+      "S": "bbq"
+    },
+    "tag": {
+      "S": "Smoky & sweet"
+    },
+    "price": {
+      "N": "290"
+    },
+    "description": {
+      "S": "Smoky BBQ sauce, chicken & red onion"
+    },
+    "spicy": {
+      "BOOL": false
+    },
+    "name": {
+      "S": "BBQ Chicken"
+    }
+  },
+  {
+    "available": {
+      "BOOL": true
+    },
+    "diet": {
+      "S": "meat"
+    },
+    "category": {
+      "S": "Meat"
+    },
+    "pizzaId": {
+      "S": "tropical"
+    },
+    "tag": {
+      "S": "Sweet & savory"
+    },
+    "price": {
+      "N": "250"
+    },
+    "description": {
+      "S": "Ham, pineapple & mozzarella"
+    },
+    "spicy": {
+      "BOOL": false
+    },
+    "name": {
+      "S": "Hawaiian"
+    }
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "TableName": "SliceEightMenu",
+  "AttributeDefinitions": [
+    {
+      "AttributeName": "pizzaId",
+      "AttributeType": "S"
+    }
+  ],
+  "KeySchema": [
+    {
+      "AttributeName": "pizzaId",
+      "KeyType": "HASH"
+    }
+  ],
+  "BillingMode": "PAY_PER_REQUEST"
+}
